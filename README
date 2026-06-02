@@ -1,0 +1,33 @@
+Text Analyzer
+
+Extensions:
+
+* **Task 8: Checking Fixed-Length Paths Between People**  
+
+This extension allows you to determine if two people are connected by a fixed-length path in the graph. A fixed-length path means that there is a direct or indirect connection between the people, and the total number of steps (or edges) in the path equals the specified fixed length.
+
+* **Task 9: Grouping Sentences by Shared Words**  
+
+This extension groups sentences that share a specified minimum number of common words. The sentences are treated as “nodes” in a graph, and edges are formed between sentences that share at least the threshold number of words. All connected sentences form a group.
+
+Design:
+
+I chose dictionaries for storing person names and mentions due to their O(1) average time complexity for look-ups, which is essential for tasks like counting mentions (Task 3) and managing graph connections. Sets were used for tasks like counting word sequences (Task 2) and grouping sentences by shared words (Task 9) to ensure fast set operations and prevent duplicates. Lists were used for ordered collections of sentences and people associated with K-sequences, allowing simple iteration and sorting.
+
+Graph Representation:
+
+I used a weighted graph for representing connections between people. The GraphBuilder class builds the graph, where edges represent direct connections based on sentence proximity within a defined window size. For direct and indirect connections, I filtered relationships based on proximity and thresholds. This decision was made to keep the solution simpler and efficient for this project, without the need for complex graph traversal algorithms.
+
+Algorithms and Simplifications:
+
+* **K-sequence Counting**: Uses a sliding window approach with dictionaries to count word sequences efficiently.
+* **Shared Word Grouping**: Leverages set intersections to group sentences by shared words, ensuring both efficiency and simplicity.
+
+Task 8: Why DFS Was Used:
+
+In Task 8, I use DFS (Depth First Search) to check whether there exists a path of exactly K edges between two people in the graph. This was a revision of the original plan, where I had initially intended to avoid BFS/DFS.
+	•	DFS was selected because it allows for an efficient way to search for paths of exactly K length between two nodes.
+	•	The algorithm explores paths recursively, checking if it can find a valid path from the source to the target node while adhering to the required number of steps (edges).
+	•	While I initially considered not using BFS/DFS, DFS proved to be an ideal fit for this problem since it keeps the solution clean and straightforward for the fixed-length path requirement.
+
+If I were to scale the project further or needed to handle more complex graph traversal scenarios (e.g., multi-hop connections or pathfinding), I would consider implementing BFS for dynamic traversal capabilities. However, for this project, DFS offers a simple, effective approach.

@@ -1,0 +1,19 @@
+# 1:47
+# Show usage instructions
+python main.py --help
+
+# 2:36
+# Run Task8 + Show error message
+python main.py -t 8 -s sentences_small_3.csv -n people_small_3.csv -r REMOVEWORDS.csv --windowsize 3 --threshold 2 --fixed_length 8 --pairs people_connectisgdhjfgsdjhfg3.json
+python main.py -t 8 -s sentences_small_3.csv -n people_small_3.csv -r REMOVEWORDS.csv --windowsize 3 --threshold 2 --fixed_length 8 --pairs people_connections_3.json
+
+
+# 3:50
+# Show run time task 8
+python main.py -t 8 -s sentences_small_3.csv -n people_small_3.csv -r REMOVEWORDS.csv --windowsize 3 --threshold 2 --fixed_length 0 --pairs people_connections_3.json
+python main.py -t 8 -s sentences_small_3.csv -n people_small_3.csv -r REMOVEWORDS.csv --windowsize 3 --threshold 2 --fixed_length 50 --pairs people_connections_3.json
+
+# 4:47
+# Show run time task 9
+python main.py -t 9 -s sentences_small_1.csv -r REMOVEWORDS.csv --threshold 1
+python main.py -t 9 -s sentences_small_1.csv -r REMOVEWORDS.csv --threshold 50
